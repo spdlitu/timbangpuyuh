@@ -1,4 +1,4 @@
-// URL Web App Apps Script (berakhir dengan /exec). Kosongkan untuk mod DEMO.
+// URL Web App Apps Script (berakhir dengan /exec). Wajib diisi.
 window.PUYUH_CONFIG = {
   API_URL: '',
   REFRESH_SECONDS: 30,

@@ -87,35 +87,6 @@
     })();
   })();
 
-  /* ---------- demo data ---------- */
-  function demoData() {
-    const base = { FML: [10, 38, 85, 135, 175], FFL: [9.5, 36, 82, 130, 170], AWJ: [9, 33, 75, 120, 160], ENG: [11, 42, 95, 150, 195], IND: [8.5, 30, 70, 112, 150], JQ: [9, 35, 80, 128, 168] };
-    const terima = { FML: 1200, FFL: 1300, AWJ: 40, ENG: 40, IND: 40, JQ: 40 };
-    const day0 = new Date(CFG.DAY0 + 'T00:00:00+08:00');
-    const today = Math.max(0, Math.floor((Date.now() - day0) / 864e5));
-    const shownDays = Math.max(today, 26);
-    const t = Date.now() / 1e4;
-    const harian = []; const mati = Object.fromEntries(BAKA.map((b) => [b, 0]));
-    for (let d = 0; d <= shownDays; d++) {
-      const m = {};
-      BAKA.forEach((b, i) => { const big = terima[b] > 100; const r = Math.abs(Math.sin(d * 1.7 + i * 2.3 + (d === shownDays ? t : 0))); m[b] = Math.floor(r * (big ? (d < 7 ? 6 : 3) : 1.3)); mati[b] += m[b]; });
-      harian.push({ tarikh: new Date(+day0 + d * 864e5).toISOString().slice(0, 10), hari: d, mati: m });
-    }
-    const hidup = {}, mort = {};
-    BAKA.forEach((b) => { hidup[b] = terima[b] - mati[b]; mort[b] = (mati[b] / terima[b]) * 100; });
-    const labels = ['D0', 'D7', 'D14', 'D21', 'D28'];
-    const utama = labels.map((label, w) => {
-      const pur = {}, pt = {}, ks = {};
-      BAKA.forEach((b, i) => {
-        pur[b] = +(base[b][w] * (1 + Math.sin(t + i + w) * 0.015)).toFixed(1);
-        pt[b] = w ? +(pur[b] - base[b][w - 1]).toFixed(1) : null;
-        ks[b] = +(72 + 10 * Math.sin(i * 1.3 + w) + Math.sin(t) * 2).toFixed(1);
-      });
-      return { label, tarikh: new Date(+day0 + w * 7 * 864e5).toISOString().slice(0, 10), purata: pur, terima: w ? {} : terima, hidup, mortaliti: mort, pertambahan: pt, keseragaman: ks };
-    });
-    return { demo: true, updated: new Date().toISOString(), baka: BAKA, utama, kematian: { terima, mati, hidup, mortaliti: mort, harian } };
-  }
-
   /* ---------- charts ---------- */
   Chart.defaults.color = '#8a98c4';
   Chart.defaults.font.family = 'Inter';
@@ -131,7 +102,7 @@
   });
   const death = new Chart($('cDeath'), {
     type: 'bar',
-    data: { labels: [], datasets: BAKA.map((b) => ({ label: b, data: [], backgroundColor: COLOR[b] + 'cc', borderRadius: 4, stack: 's' })) },
+    data: { labels: [], datasets: BAKA.map((b) => ({ label: b, data: [], backgroundColor: COLOR[b] + 'cc', borderRadius: 4, stack: 's', maxBarThickness: 28 })) },
     options: { maintainAspectRatio: false, animation: anim, plugins: { legend: { labels: { usePointStyle: true } } }, scales: { x: { stacked: true }, y: { stacked: true, beginAtZero: true, ticks: { precision: 0 } } } }
   });
   const unif = new Chart($('cUnif'), {
@@ -194,7 +165,7 @@
 
     const H = (K.harian || []).filter((r) => r.hari != null);
     const today = Math.max(0, Math.floor((Date.now() - day0) / 864e5));
-    const upTo = d.demo ? H.length : Math.min(H.length, today + 1);
+    const upTo = Math.min(H.length, today + 1);
     const win = H.slice(Math.max(0, upTo - 30), upTo);
     death.data.labels = win.map((r) => 'H' + r.hari);
     death.data.datasets.forEach((ds) => { ds.data = win.map((r) => (r.mati ? r.mati[ds.label] || 0 : 0)); });
@@ -208,21 +179,24 @@
     $('updated').textContent = new Date(d.updated || Date.now()).toLocaleString('ms-MY', { hour12: false });
   }
 
-  function setMode(m) {
-    const p = $('modePill'); p.className = 'pill ' + m;
-    $('modeText').textContent = m === 'live' ? 'LIVE' : m === 'demo' ? 'DEMO' : 'RALAT · DEMO';
+  function setMode(m, txt) {
+    $('modePill').className = 'pill ' + m;
+    $('modeText').textContent = txt;
   }
+  const EMPTY = { utama: [], kematian: {} };
+  let hasData = false;
 
   async function load() {
-    if (!CFG.API_URL) { setMode('demo'); render(demoData()); return; }
+    if (!CFG.API_URL) { setMode('err', 'API BELUM SAMBUNG'); if (!hasData) render(EMPTY); return; }
     try {
       const r = await fetch(CFG.API_URL + (CFG.API_URL.includes('?') ? '&' : '?') + 't=' + Date.now(), { cache: 'no-store' });
       if (!r.ok) throw new Error(r.status);
       const d = await r.json();
-      setMode('live'); render(d);
+      hasData = true; setMode('live', 'LIVE'); render(d);
     } catch (e) {
-      console.warn('API gagal, guna demo', e);
-      setMode('err'); render(demoData());
+      console.warn('API gagal', e);
+      setMode('err', 'SAMBUNGAN TERPUTUS');
+      if (!hasData) render(EMPTY);
     }
   }
 
