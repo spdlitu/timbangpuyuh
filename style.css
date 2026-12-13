@@ -100,3 +100,28 @@ footer{text-align:center;color:var(--mut);font-size:12px;padding:26px}
 @keyframes pulseY{50%{opacity:.3}}
 @keyframes flash{30%{color:#fff;text-shadow:0 0 30px #fff}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* telefon */
+@media (max-width:640px){
+  .top{position:relative;padding:14px 16px;gap:10px}
+  .logo3d{width:42px;height:42px;font-size:22px}
+  .brand p{font-size:11px}
+  .status{width:100%;justify-content:space-between;gap:8px}
+  .dayBox b{font-size:22px}
+  main{padding:14px 12px;gap:14px}
+  .kpis{grid-template-columns:1fr 1fr;gap:10px}
+  .kpis .kpi:first-child{grid-column:1/-1}
+  .kpi{padding:14px}
+  .kpi b{font-size:28px}
+  .bakaGrid{grid-template-columns:1fr 1fr;gap:10px}
+  .baka{padding:12px}
+  .baka .hd b{font-size:17px}
+  .baka .hd span{display:none}
+  .baka .row small{font-size:8px}
+  .baka .row .roll{font-size:15px}
+  .baka .row>span small{display:none}
+  .panel{padding:14px 12px}
+  .panel>header{flex-direction:column;gap:2px}
+  .chartBox,#scene3d{height:260px}
+  footer{padding:16px;font-size:11px}
+}
