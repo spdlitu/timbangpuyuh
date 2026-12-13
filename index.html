@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard Live Timbang Puyuh 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<canvas id="bg"></canvas>
+
+<header class="top">
+  <div class="brand">
+    <div class="logo3d"><span>🐦</span></div>
+    <div>
+      <h1>TIMBANG PUYUH <em>2026</em></h1>
+      <p>Pemantauan Live Puyuh Replacement</p>
+    </div>
+  </div>
+  <div class="status">
+    <div class="pill" id="modePill"><i class="dot"></i><span id="modeText">MEMUAT…</span></div>
+    <div class="dayBox">
+      <small>HARI KE-</small>
+      <b class="roll" id="dayNo" data-dec="0">0</b>
+    </div>
+    <div class="clock"><small>KEMASKINI</small><span id="updated">-</span></div>
+  </div>
+</header>
+
+<main>
+  <section class="kpis">
+    <article class="kpi tilt"><small>JUMLAH HIDUP</small><b class="roll" id="kHidup" data-dec="0">0</b><span>ekor</span></article>
+    <article class="kpi tilt"><small>JUMLAH MATI</small><b class="roll" id="kMati" data-dec="0">0</b><span>ekor</span></article>
+    <article class="kpi tilt"><small>MORTALITI</small><b class="roll" id="kMort" data-dec="2">0</b><span>%</span></article>
+    <article class="kpi tilt"><small>PURATA BERAT <em id="kWeek">-</em></small><b class="roll" id="kBerat" data-dec="1">0</b><span>gram</span></article>
+    <article class="kpi tilt"><small>KESERAGAMAN</small><b class="roll" id="kSeragam" data-dec="1">0</b><span>%</span></article>
+  </section>
+
+  <section class="grid2">
+    <article class="panel tilt-soft scenePanel">
+      <header><h2>Purata Berat 3D</h2><small>baka × minggu · seret untuk pusing</small></header>
+      <div id="scene3d"></div>
+    </article>
+    <article class="panel tilt-soft">
+      <header><h2>Lengkung Tumbesaran</h2><small>purata berat (g)</small></header>
+      <div class="chartBox"><canvas id="cGrowth"></canvas></div>
+    </article>
+  </section>
+
+  <section class="bakaGrid" id="bakaGrid"></section>
+
+  <section class="grid2">
+    <article class="panel tilt-soft">
+      <header><h2>Kematian Harian</h2><small>ekor / hari</small></header>
+      <div class="chartBox"><canvas id="cDeath"></canvas></div>
+    </article>
+    <article class="panel tilt-soft">
+      <header><h2>Keseragaman Terkini</h2><small>% dalam julat ±10%</small></header>
+      <div class="chartBox"><canvas id="cUnif"></canvas></div>
+    </article>
+  </section>
+</main>
+
+<footer>Data dari Google Sheet "Puyuh Replacement 2026" · auto-refresh <span id="refreshSec">30</span>s · <span id="countdown"></span></footer>
+
+<script src="app.js"></script>
+<script type="module" src="scene.js"></script>
+</body>
+</html>
