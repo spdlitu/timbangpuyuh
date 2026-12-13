@@ -3,11 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dashboard Live Timbang Puyuh 2026</title>
+<title>Timbangan Puyuh Replacement 2026 (Reban B)</title>
+<link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=4">
-<script src="config.js?v=4"></script>
+<link rel="stylesheet" href="style.css?v=5">
+<script src="config.js?v=5"></script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 <script type="importmap">
 { "imports": {
@@ -21,10 +22,14 @@
 
 <header class="top">
   <div class="brand">
-    <div class="logo3d"><span>🐦</span></div>
+    <div class="logo3d" aria-label="Logo DVS">
+      <div class="spin">
+        <img src="assets/logo-dvs.png" alt="" style="--z:-6px"><img src="assets/logo-dvs.png" alt="" style="--z:-4px"><img src="assets/logo-dvs.png" alt="" style="--z:-2px"><img src="assets/logo-dvs.png" alt="DVS" class="front" style="--z:0px">
+      </div>
+    </div>
     <div>
-      <h1>TIMBANG PUYUH <em>2026</em></h1>
-      <p>Pemantauan Live Puyuh Replacement</p>
+      <h1>TIMBANGAN PUYUH REPLACEMENT 2026 <em>(REBAN B)</em></h1>
+      <p>Pemantauan Live · Data terus dari Google Sheet</p>
     </div>
   </div>
   <div class="status">
@@ -73,7 +78,7 @@
 
 <footer>Data dari Google Sheet "Puyuh Replacement 2026" · auto-refresh <span id="refreshSec">30</span>s · <span id="countdown"></span></footer>
 
-<script src="app.js?v=4"></script>
-<script type="module" src="scene.js?v=4"></script>
+<script src="app.js?v=5"></script>
+<script type="module" src="scene.js?v=5"></script>
 </body>
 </html>
