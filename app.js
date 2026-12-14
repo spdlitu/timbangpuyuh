@@ -5,6 +5,8 @@
   window.PUYUH_COLOR = COLOR;
   const $ = (id) => document.getElementById(id);
   const sum = (o) => BAKA.reduce((a, b) => a + (Number(o && o[b]) || 0), 0);
+  // purata berwajaran ikut bil hidup (purata sebenar seluruh reban); fallback purata biasa
+  const wAvg = (o, w) => { let t = 0, n = 0; BAKA.forEach((b) => { const v = o && o[b], k = Number(w && w[b]) || 0; if (v != null && !isNaN(v) && k > 0) { t += v * k; n += k; } }); return n ? t / n : avgOf(o); };
   const avgOf = (o) => { const v = BAKA.map((b) => o && o[b]).filter((x) => x != null && !isNaN(x)); return v.length ? v.reduce((a, b) => a + +b, 0) / v.length : null; };
 
   /* ---------- rolling numbers ---------- */
@@ -145,8 +147,8 @@
     roll($('kMati'), sum(mati));
     roll($('kMort'), sum(terima) ? (sum(mati) / sum(terima)) * 100 : 0);
     $('kWeek').textContent = latest ? latest.label : '-';
-    roll($('kBerat'), latest ? avgOf(latest.purata) : null);
-    roll($('kSeragam'), latestUnif ? avgOf(latestUnif.keseragaman) : null);
+    roll($('kBerat'), latest ? wAvg(latest.purata, hidup) : null);
+    roll($('kSeragam'), latestUnif ? wAvg(latestUnif.keseragaman, hidup) : null);
 
     BAKA.forEach((b) => {
       $('w_' + b).textContent = latest ? `${latest.label} · ${latest.tarikh}` : 'belum timbang';
